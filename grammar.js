@@ -109,11 +109,20 @@ module.exports = grammar({
     // The forms that end in a token of their own, so that a suffix after them can only belong to them.
     _closed_control: ($) =>
       choice(
-        field("reduce", prec(PREC.DOT, seq("reduce", $._value, "as", $._pattern, "(", $.query, ";", $.query, ")"))),
-        field("foreach_1", prec(PREC.DOT, seq("foreach", $._value, "as", $._pattern, "(", $.query, ";", $.query, ")"))),
+        field(
+          "reduce",
+          prec(PREC.DOT, seq("reduce", $._value, "as", $._bindpatterns, "(", $.query, ";", $.query, ")")),
+        ),
+        field(
+          "foreach_1",
+          prec(PREC.DOT, seq("foreach", $._value, "as", $._bindpatterns, "(", $.query, ";", $.query, ")")),
+        ),
         field(
           "foreach_2",
-          prec(PREC.DOT, seq("foreach", $._value, "as", $._pattern, "(", $.query, ";", $.query, ";", $.query, ")")),
+          prec(
+            PREC.DOT,
+            seq("foreach", $._value, "as", $._bindpatterns, "(", $.query, ";", $.query, ";", $.query, ")"),
+          ),
         ),
         field("if_statement", seq("if", $.query, "then", $.query, repeat($.elif), optional($.else), "end")),
       ),

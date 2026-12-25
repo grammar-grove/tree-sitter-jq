@@ -1047,7 +1047,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "_pattern"
+                  "name": "_bindpatterns"
                 },
                 {
                   "type": "STRING",
@@ -1096,7 +1096,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "_pattern"
+                  "name": "_bindpatterns"
                 },
                 {
                   "type": "STRING",
@@ -1145,7 +1145,7 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "_pattern"
+                  "name": "_bindpatterns"
                 },
                 {
                   "type": "STRING",

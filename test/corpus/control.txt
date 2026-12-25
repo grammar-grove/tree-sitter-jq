@@ -205,3 +205,31 @@ Unary minus on if, reduce, foreach and try
       (query
         (query
           (query))))))
+
+================================================================================
+Alternative patterns in reduce and foreach
+================================================================================
+
+reduce . as [$a] ?// $a (0; $a), foreach . as [$a] ?// $a (0; $a)
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (query
+        (arraypatterns
+          (variable))
+        (variable)
+        (query
+          (number))
+        (query
+          (variable)))
+      (query
+        (arraypatterns
+          (variable))
+        (variable)
+        (query
+          (number))
+        (query
+          (variable))))))
