@@ -108,3 +108,100 @@ walk_all(.next; $limit)
                 (identifier))))
           (query
             (variable)))))))
+
+================================================================================
+An operator expression as the source of reduce and foreach
+================================================================================
+reduce .[] / "," as $x (0; .),
+foreach .a + .b as $x (0; .)
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (query
+        (query
+          (query
+            (suffix))
+          (query
+            (string)))
+        (variable)
+        (query
+          (number))
+        (query))
+      (query
+        (query
+          (query
+            (index
+              (identifier)))
+          (query
+            (index
+              (identifier))))
+        (variable)
+        (query
+          (number))
+        (query)))))
+
+================================================================================
+A suffix directly on if and reduce
+================================================================================
+if . then . end [],
+reduce .[] as $x (0; .).a
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (query
+        (query
+          (query)
+          (query))
+        (suffix))
+      (query
+        (query
+          (suffix)
+          (variable)
+          (query
+            (number))
+          (query))
+        (index
+          (identifier))))))
+
+================================================================================
+Unary minus on if, reduce, foreach and try
+================================================================================
+-if . then . end,
+-reduce .[] as $x (0; .),
+-foreach .[] as $x (0; .),
+-try .
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (query
+        (query
+          (query
+            (query
+              (query)
+              (query)))
+          (query
+            (query
+              (suffix)
+              (variable)
+              (query
+                (number))
+              (query))))
+        (query
+          (query
+            (suffix)
+            (variable)
+            (query
+              (number))
+            (query))))
+      (query
+        (query
+          (query))))))

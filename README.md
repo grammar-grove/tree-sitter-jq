@@ -18,10 +18,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 ## Known limitations
 
-These are valid jq that leaves `ERROR` nodes:
-
-- An operator expression as the source of `reduce` or `foreach` without parentheses, as in `reduce .[] / "," as $x`.
-- A suffix or unary minus directly on `if`, `reduce`, `foreach` or `try`, as in `if . then . end []`.
+- A suffix after the `?` of an `if`, `reduce` or `foreach` (`if . then . end?[0]`) leaves `ERROR` nodes. The plain
+  `end?` is read as an optional query, which takes no suffix, and allowing one would change its tree.
 
 ## Develop
 

@@ -41,6 +41,8 @@ const PREC = {
 // takes on its left and right.
 const operators = ($, operand) => [
   $._control,
+  // Not a term, so that a suffix after it stays inside the `try`.
+  field("unary_minus", seq("-", alias($._try, $.query))),
   field("optional", prec(PREC.SQUARE, seq(operand, "?"))),
   field("alternative", prec.right(PREC.TOKALTOP, seq(operand, "//", operand))),
   field("update", prec.right(PREC.TOKUPDATEOP, seq(operand, $._tokUpdateOp, operand))),
@@ -99,17 +101,21 @@ module.exports = grammar({
     _value_operation: ($) => prec.right(choice(...operators($, alias($._value_operand, $.query)))),
 
     // Terms in jq, so that `if . then 1 end as $x` works.
-    _control: ($) =>
+    _control: ($) => choice($._closed_control, $._try),
+
+    // `try` binds tighter than every binary operator: `try .a // 1` is `(try .a) // 1`.
+    _try: ($) => field("try_catch", prec.right(PREC.TRY, seq("try", $.query, optional($.catch)))),
+
+    // The forms that end in a token of their own, so that a suffix after them can only belong to them.
+    _closed_control: ($) =>
       choice(
-        field("reduce", prec(PREC.DOT, seq("reduce", $._term, "as", $._pattern, "(", $.query, ";", $.query, ")"))),
-        field("foreach_1", prec(PREC.DOT, seq("foreach", $._term, "as", $._pattern, "(", $.query, ";", $.query, ")"))),
+        field("reduce", prec(PREC.DOT, seq("reduce", $._value, "as", $._pattern, "(", $.query, ";", $.query, ")"))),
+        field("foreach_1", prec(PREC.DOT, seq("foreach", $._value, "as", $._pattern, "(", $.query, ";", $.query, ")"))),
         field(
           "foreach_2",
-          prec(PREC.DOT, seq("foreach", $._term, "as", $._pattern, "(", $.query, ";", $.query, ";", $.query, ")")),
+          prec(PREC.DOT, seq("foreach", $._value, "as", $._pattern, "(", $.query, ";", $.query, ";", $.query, ")")),
         ),
         field("if_statement", seq("if", $.query, "then", $.query, repeat($.elif), optional($.else), "end")),
-        // `try` binds tighter than every binary operator: `try .a // 1` is `(try .a) // 1`.
-        field("try_catch", prec.right(PREC.TRY, seq("try", $.query, optional($.catch)))),
       ),
 
     binding: ($) => seq(choice($._term, alias($._control, $.query)), "as", $._bindpatterns),
@@ -148,6 +154,11 @@ module.exports = grammar({
         prec(PREC.SQUARE + 1, seq($._term, "?")),
         prec(PREC.SQUARE, seq($._term, ".", $.suffix)),
         seq($._term, ".", $.string),
+        field("term_with_object_access", seq(alias($._closed_control, $.query), $.index)),
+        prec(PREC.SQUARE, seq(alias($._closed_control, $.query), $.suffix)),
+        prec(PREC.SQUARE, seq(alias($._closed_control, $.query), ".", $.suffix)),
+        seq(alias($._closed_control, $.query), ".", $.string),
+        field("unary_minus", prec.left(seq("-", alias($._closed_control, $.query)))),
       ),
 
     funcname: ($) => $._IDENT,
