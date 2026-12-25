@@ -233,3 +233,46 @@ reduce . as [$a] ?// $a (0; $a), foreach . as [$a] ?// $a (0; $a)
           (number))
         (query
           (variable))))))
+
+================================================================================
+A suffix after the question mark of a control form
+================================================================================
+
+if . then . end?[0], if . then . end?.a, try if . then . end?[0], if . then . end??
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (query
+        (query
+          (query
+            (query
+              (query
+                (query)
+                (query)))
+            (suffix
+              (query
+                (number))))
+          (query
+            (query
+              (query
+                (query)
+                (query)))
+            (index
+              (identifier))))
+        (query
+          (query
+            (query
+              (query
+                (query)
+                (query)))
+            (suffix
+              (query
+                (number))))))
+      (query
+        (query
+          (query
+            (query)
+            (query)))))))

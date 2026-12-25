@@ -1941,8 +1941,131 @@
               ]
             }
           }
+        },
+        {
+          "type": "FIELD",
+          "name": "term_with_object_access",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_optional_control"
+                },
+                "named": true,
+                "value": "query"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "index"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC",
+          "value": 12,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_optional_control"
+                },
+                "named": true,
+                "value": "query"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "suffix"
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC",
+          "value": 12,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_optional_control"
+                },
+                "named": true,
+                "value": "query"
+              },
+              {
+                "type": "STRING",
+                "value": "."
+              },
+              {
+                "type": "SYMBOL",
+                "name": "suffix"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_optional_control"
+              },
+              "named": true,
+              "value": "query"
+            },
+            {
+              "type": "STRING",
+              "value": "."
+            },
+            {
+              "type": "SYMBOL",
+              "name": "string"
+            }
+          ]
         }
       ]
+    },
+    "_optional_control": {
+      "type": "FIELD",
+      "name": "optional",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_closed_control"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_optional_control"
+                }
+              ]
+            },
+            "named": true,
+            "value": "query"
+          },
+          {
+            "type": "STRING",
+            "value": "?"
+          }
+        ]
+      }
     },
     "funcname": {
       "type": "SYMBOL",
@@ -2791,7 +2914,12 @@
       "value": "\\s"
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    [
+      "_control",
+      "_optional_control"
+    ]
+  ],
   "precedences": [],
   "externals": [],
   "inline": [],

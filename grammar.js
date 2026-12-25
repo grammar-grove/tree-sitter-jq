@@ -59,6 +59,7 @@ module.exports = grammar({
   name: "jq",
   word: ($) => $._IDENT,
   extras: ($) => [$.comment, /\s/],
+  conflicts: ($) => [[$._control, $._optional_control]],
   rules: {
     program: ($) => seq(optional($.moduleheader), optional($.programbody)),
 
@@ -168,7 +169,16 @@ module.exports = grammar({
         prec(PREC.SQUARE, seq(alias($._closed_control, $.query), ".", $.suffix)),
         seq(alias($._closed_control, $.query), ".", $.string),
         field("unary_minus", prec.left(seq("-", alias($._closed_control, $.query)))),
+        field("term_with_object_access", seq(alias($._optional_control, $.query), $.index)),
+        prec(PREC.SQUARE, seq(alias($._optional_control, $.query), $.suffix)),
+        prec(PREC.SQUARE, seq(alias($._optional_control, $.query), ".", $.suffix)),
+        seq(alias($._optional_control, $.query), ".", $.string),
       ),
+
+    // `end?` on its own is an optional query. Only with a suffix after it is it a term, which takes one token more to
+    // tell, so both readings are kept until then.
+    _optional_control: ($) =>
+      field("optional", seq(alias(choice($._closed_control, $._optional_control), $.query), "?")),
 
     funcname: ($) => $._IDENT,
 
