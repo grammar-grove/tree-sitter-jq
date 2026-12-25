@@ -1,0 +1,171 @@
+================================================================================
+Operators in object values
+================================================================================
+
+{id: .id // "none", next: .n + 1, ok: .a and .b, low: .x < 0}
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (objectkeyvals
+        (objectkeyvals
+          (objectkeyvals
+            (objectkeyvals
+              (objectkeyval
+                (objectkey
+                  (identifier))
+                (objectval
+                  (query
+                    (query
+                      (index
+                        (identifier)))
+                    (query
+                      (string))))))
+            (objectkeyval
+              (objectkey
+                (identifier))
+              (objectval
+                (query
+                  (query
+                    (index
+                      (identifier)))
+                  (query
+                    (number))))))
+          (objectkeyval
+            (objectkey
+              (identifier))
+            (objectval
+              (query
+                (query
+                  (index
+                    (identifier)))
+                (query
+                  (index
+                    (identifier)))))))
+        (objectkeyval
+          (objectkey
+            (identifier))
+          (objectval
+            (query
+              (query
+                (index
+                  (identifier)))
+              (query
+                (number)))))))))
+
+================================================================================
+Control forms in object values
+================================================================================
+
+{sign: if . < 0 then "-" else "+" end, n: try tonumber, sum: reduce .[] as $v (0; . + $v)}
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (objectkeyvals
+        (objectkeyvals
+          (objectkeyvals
+            (objectkeyval
+              (objectkey
+                (identifier))
+              (objectval
+                (query
+                  (query
+                    (query)
+                    (query
+                      (number)))
+                  (query
+                    (string))
+                  (else
+                    (query
+                      (string)))))))
+          (objectkeyval
+            (objectkey
+              (identifier))
+            (objectval
+              (query
+                (query
+                  (funcname))))))
+        (objectkeyval
+          (objectkey
+            (identifier))
+          (objectval
+            (query
+              (suffix)
+              (variable)
+              (query
+                (number))
+              (query
+                (query)
+                (query
+                  (variable))))))))))
+
+================================================================================
+Pipes and negation in object values
+================================================================================
+
+{first: .list | first, neg: -.n, (.key): .value}
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (objectkeyvals
+        (objectkeyvals
+          (objectkeyvals
+            (objectkeyval
+              (objectkey
+                (identifier))
+              (objectval
+                (index
+                  (identifier))
+                (funcname))))
+          (objectkeyval
+            (objectkey
+              (identifier))
+            (objectval
+              (index
+                (identifier)))))
+        (objectkeyval
+          (query
+            (index
+              (identifier)))
+          (objectval
+            (index
+              (identifier))))))))
+
+================================================================================
+Keyword, variable and string keys
+================================================================================
+
+{if: 1, $name, "full name", @base64 "k": 2}
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (objectkeyvals
+        (objectkeyvals
+          (objectkeyvals
+            (objectkeyvals
+              (objectkeyval
+                (objectkey
+                  (keyword))
+                (objectval
+                  (number))))
+            (objectkeyval
+              (objectkey
+                (variable))))
+          (objectkeyval
+            (string)))
+        (objectkeyval
+          (string
+            (format))
+          (objectval
+            (number)))))))

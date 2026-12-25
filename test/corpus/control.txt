@@ -1,0 +1,110 @@
+================================================================================
+Binding the result of if and reduce
+================================================================================
+
+if .a then .b end as $x | reduce .[] as $v (0; . + $v) as $sum | [$x, $sum]
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (binding
+        (query
+          (query
+            (index
+              (identifier)))
+          (query
+            (index
+              (identifier))))
+        (variable))
+      (query
+        (binding
+          (query
+            (suffix)
+            (variable)
+            (query
+              (number))
+            (query
+              (query)
+              (query
+                (variable))))
+          (variable))
+        (query
+          (query
+            (query
+              (variable))
+            (query
+              (variable))))))))
+
+================================================================================
+Label, foreach and break
+================================================================================
+
+label $done | foreach .[] as [$k, $v] (0; . + $v; if . > 9 then break $done else $k end)
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (variable)
+      (query
+        (suffix)
+        (arraypatterns
+          (variable)
+          (variable))
+        (query
+          (number))
+        (query
+          (query)
+          (query
+            (variable)))
+        (query
+          (query
+            (query)
+            (query
+              (number)))
+          (query
+            (variable))
+          (else
+            (query
+              (variable))))))))
+
+================================================================================
+Nested definitions
+================================================================================
+
+def walk_all(f):
+  def step: f | step?;
+  step;
+walk_all(.next; $limit)
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (funcdef
+        (identifier)
+        (funcdefargs
+          (identifier))
+        (query
+          (funcdef
+            (identifier)
+            (query
+              (query
+                (funcname))
+              (query
+                (funcname))))
+          (query
+            (funcname))))
+      (query
+        (funcname)
+        (args
+          (args
+            (query
+              (index
+                (identifier))))
+          (query
+            (variable)))))))

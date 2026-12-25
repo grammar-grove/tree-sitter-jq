@@ -1,0 +1,88 @@
+================================================================================
+Definitions only
+================================================================================
+
+def double: . * 2;
+def quad: double | double;
+def quad: quad;
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (funcdef
+      (identifier)
+      (query
+        (query)
+        (query
+          (number))))
+    (funcdef
+      (identifier)
+      (query
+        (query
+          (funcname))
+        (query
+          (funcname))))
+    (funcdef
+      (identifier)
+      (query
+        (funcname)))))
+
+================================================================================
+Imports and definitions only
+================================================================================
+
+import "lib/text" as text;
+def shout: text::upper;
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (import_
+      (string)
+      (identifier))
+    (funcdef
+      (identifier)
+      (query
+        (funcname)))))
+
+================================================================================
+Module metadata only
+================================================================================
+
+module {name: "kit"};
+
+--------------------------------------------------------------------------------
+
+(program
+  (moduleheader
+    (constobject
+      (constobjectkeyval
+        (identifier)
+        (constterm
+          (string))))))
+
+================================================================================
+Definition before a query
+================================================================================
+
+def inc: . + 1;
+inc | inc
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (funcdef
+        (identifier)
+        (query
+          (query)
+          (query
+            (number))))
+      (query
+        (query
+          (funcname))
+        (query
+          (funcname))))))

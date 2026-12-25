@@ -1,0 +1,26 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "jq",
+      "camelcase": "Jq",
+      "scope": "source.jq",
+      "path": ".",
+      "file-types": ["jq"],
+      "injection-regex": "^jq$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "BSD-3-Clause AND MIT",
+    "description": "jq grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Alexander Flurie"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-jq"
+    }
+  }
+}

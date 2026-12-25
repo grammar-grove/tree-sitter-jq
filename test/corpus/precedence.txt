@@ -1,0 +1,142 @@
+================================================================================
+Pipe, comma and alternative
+================================================================================
+
+.p, .q | .r // .s // "none"
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (query
+        (query
+          (index
+            (identifier)))
+        (query
+          (index
+            (identifier))))
+      (query
+        (query
+          (index
+            (identifier)))
+        (query
+          (query
+            (index
+              (identifier)))
+          (query
+            (string)))))))
+
+================================================================================
+Boolean and comparison operators
+================================================================================
+
+.a == 1 or .b > 2 and .c != 3
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (query
+        (query
+          (index
+            (identifier)))
+        (query
+          (number)))
+      (query
+        (query
+          (query
+            (index
+              (identifier)))
+          (query
+            (number)))
+        (query
+          (query
+            (index
+              (identifier)))
+          (query
+            (number)))))))
+
+================================================================================
+Assignment
+================================================================================
+
+.total += .price * .qty | .done = true
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (query
+        (query
+          (index
+            (identifier)))
+        (query
+          (query
+            (index
+              (identifier)))
+          (query
+            (index
+              (identifier)))))
+      (query
+        (query
+          (index
+            (identifier)))
+        (query)))))
+
+================================================================================
+Binding reaches the end of the pipeline
+================================================================================
+
+.size as $n | .list | length < $n
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (binding
+        (index
+          (identifier))
+        (variable))
+      (query
+        (query
+          (index
+            (identifier)))
+        (query
+          (query
+            (funcname))
+          (query
+            (variable)))))))
+
+================================================================================
+try binds tighter than operators
+================================================================================
+
+try .a // 0, try (.b | tonumber) catch empty
+
+--------------------------------------------------------------------------------
+
+(program
+  (programbody
+    (query
+      (query
+        (query
+          (query
+            (index
+              (identifier))))
+        (query
+          (number)))
+      (query
+        (query
+          (query
+            (query
+              (index
+                (identifier)))
+            (query
+              (funcname))))
+        (catch
+          (query
+            (funcname)))))))
