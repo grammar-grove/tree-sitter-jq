@@ -151,7 +151,6 @@ module.exports = grammar({
         $.format,
         $.string,
         field("query_within_parens", seq("(", $.query, ")")),
-        field("unary_plus", prec.left(seq("+", $._term))),
         field("unary_minus", prec.left(seq("-", $._term))),
         field("empty_object", seq("{", "}")),
         field("object", seq("{", $.objectkeyvals, "}")),

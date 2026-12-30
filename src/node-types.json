@@ -226,10 +226,6 @@
             "named": false
           },
           {
-            "type": "+",
-            "named": false
-          },
-          {
             "type": ",",
             "named": false
           },
@@ -333,120 +329,6 @@
           },
           {
             "type": ")",
-            "named": false
-          },
-          {
-            "type": "+",
-            "named": false
-          },
-          {
-            "type": ",",
-            "named": false
-          },
-          {
-            "type": "-",
-            "named": false
-          },
-          {
-            "type": ".",
-            "named": false
-          },
-          {
-            "type": "?",
-            "named": false
-          },
-          {
-            "type": "[",
-            "named": false
-          },
-          {
-            "type": "]",
-            "named": false
-          },
-          {
-            "type": "args",
-            "named": true
-          },
-          {
-            "type": "break",
-            "named": false
-          },
-          {
-            "type": "false",
-            "named": false
-          },
-          {
-            "type": "format",
-            "named": true
-          },
-          {
-            "type": "funcname",
-            "named": true
-          },
-          {
-            "type": "index",
-            "named": true
-          },
-          {
-            "type": "null",
-            "named": false
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "objectkeyvals",
-            "named": true
-          },
-          {
-            "type": "query",
-            "named": true
-          },
-          {
-            "type": "recurse",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "suffix",
-            "named": true
-          },
-          {
-            "type": "true",
-            "named": false
-          },
-          {
-            "type": "variable",
-            "named": true
-          },
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
-          }
-        ]
-      },
-      "unary_plus": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
-          {
-            "type": "+",
             "named": false
           },
           {
@@ -1138,10 +1020,6 @@
             "named": false
           },
           {
-            "type": "+",
-            "named": false
-          },
-          {
             "type": ",",
             "named": false
           },
@@ -1245,120 +1123,6 @@
           },
           {
             "type": ")",
-            "named": false
-          },
-          {
-            "type": "+",
-            "named": false
-          },
-          {
-            "type": ",",
-            "named": false
-          },
-          {
-            "type": "-",
-            "named": false
-          },
-          {
-            "type": ".",
-            "named": false
-          },
-          {
-            "type": "?",
-            "named": false
-          },
-          {
-            "type": "[",
-            "named": false
-          },
-          {
-            "type": "]",
-            "named": false
-          },
-          {
-            "type": "args",
-            "named": true
-          },
-          {
-            "type": "break",
-            "named": false
-          },
-          {
-            "type": "false",
-            "named": false
-          },
-          {
-            "type": "format",
-            "named": true
-          },
-          {
-            "type": "funcname",
-            "named": true
-          },
-          {
-            "type": "index",
-            "named": true
-          },
-          {
-            "type": "null",
-            "named": false
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "objectkeyvals",
-            "named": true
-          },
-          {
-            "type": "query",
-            "named": true
-          },
-          {
-            "type": "recurse",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "suffix",
-            "named": true
-          },
-          {
-            "type": "true",
-            "named": false
-          },
-          {
-            "type": "variable",
-            "named": true
-          },
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
-          }
-        ]
-      },
-      "unary_plus": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
-          {
-            "type": "+",
             "named": false
           },
           {
@@ -1751,10 +1515,6 @@
             "named": false
           },
           {
-            "type": "+",
-            "named": false
-          },
-          {
             "type": ",",
             "named": false
           },
@@ -1882,10 +1642,6 @@
           },
           {
             "type": ")",
-            "named": false
-          },
-          {
-            "type": "+",
             "named": false
           },
           {
@@ -2209,10 +1965,6 @@
             "named": false
           },
           {
-            "type": "+",
-            "named": false
-          },
-          {
             "type": ",",
             "named": false
           },
@@ -2343,10 +2095,6 @@
             "named": false
           },
           {
-            "type": "+",
-            "named": false
-          },
-          {
             "type": ",",
             "named": false
           },
@@ -2450,10 +2198,6 @@
           },
           {
             "type": ")",
-            "named": false
-          },
-          {
-            "type": "+",
             "named": false
           },
           {
@@ -2578,120 +2322,6 @@
           },
           {
             "type": ")",
-            "named": false
-          },
-          {
-            "type": "+",
-            "named": false
-          },
-          {
-            "type": ",",
-            "named": false
-          },
-          {
-            "type": "-",
-            "named": false
-          },
-          {
-            "type": ".",
-            "named": false
-          },
-          {
-            "type": "?",
-            "named": false
-          },
-          {
-            "type": "[",
-            "named": false
-          },
-          {
-            "type": "]",
-            "named": false
-          },
-          {
-            "type": "args",
-            "named": true
-          },
-          {
-            "type": "break",
-            "named": false
-          },
-          {
-            "type": "false",
-            "named": false
-          },
-          {
-            "type": "format",
-            "named": true
-          },
-          {
-            "type": "funcname",
-            "named": true
-          },
-          {
-            "type": "index",
-            "named": true
-          },
-          {
-            "type": "null",
-            "named": false
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "objectkeyvals",
-            "named": true
-          },
-          {
-            "type": "query",
-            "named": true
-          },
-          {
-            "type": "recurse",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "suffix",
-            "named": true
-          },
-          {
-            "type": "true",
-            "named": false
-          },
-          {
-            "type": "variable",
-            "named": true
-          },
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
-          }
-        ]
-      },
-      "unary_plus": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "(",
-            "named": false
-          },
-          {
-            "type": ")",
-            "named": false
-          },
-          {
-            "type": "+",
             "named": false
           },
           {

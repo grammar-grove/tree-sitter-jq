@@ -1577,27 +1577,6 @@
         },
         {
           "type": "FIELD",
-          "name": "unary_plus",
-          "content": {
-            "type": "PREC_LEFT",
-            "value": 0,
-            "content": {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "+"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "_term"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "type": "FIELD",
           "name": "unary_minus",
           "content": {
             "type": "PREC_LEFT",
